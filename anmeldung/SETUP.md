@@ -1,18 +1,17 @@
-# Einrichtung: Formular mit Google-Tabelle verbinden
+# Einrichtung: Formular mit der Google-Tabelle verbinden
 
-Das Formular (`index.html`) schickt jede Anmeldung an eine Google-Tabelle. Einmalig einrichten, ca. 10 Minuten:
+Das Skript ist bereits mit deiner Tabelle verknüpft (ID `1Dy5Va2jjYYscMA5QAT20aI0_y2Jd-OVln9-fpXNMkjY`). Einmalig noch, ca. 5 Minuten:
 
-1. **Tabelle anlegen** – in Google Drive (patrick@visvitalis.nl) eine neue Google-Tabelle anlegen, z. B. „NordicVMS Anmeldungen DE“.
-2. **Skript einfügen** – in der Tabelle: *Erweiterungen → Apps Script*. Den vorhandenen Code löschen und den kompletten Inhalt von `google-apps-script.gs` einfügen. Speichern.
-3. **Veröffentlichen** – oben rechts *Bereitstellen → Neue Bereitstellung*. Typ: **Web-App**.
+1. **Tabelle öffnen** (Konto patrick@visvitalis.nl) → *Erweiterungen → Apps Script*.
+2. **Skript einfügen** – den vorhandenen Code löschen, den kompletten Inhalt von `google-apps-script.gs` einfügen, speichern (Disketten-Symbol).
+3. **Veröffentlichen** – oben rechts *Bereitstellen → Neue Bereitstellung* → Zahnrad → **Web-App**.
    - Ausführen als: **Ich**
    - Zugriff: **Jeder**
-   - *Bereitstellen* klicken und die Berechtigungen bestätigen (Google warnt evtl. „App nicht überprüft“ → *Erweitert → Weiter*; das ist dein eigenes Skript).
-4. **Adresse kopieren** – die angezeigte Web-App-URL (endet auf `/exec`) kopieren.
-5. **Im Formular eintragen** – in `index.html` ganz unten die Zeile `const ENDPOINT = "";` suchen und die URL zwischen die Anführungszeichen setzen.
+   - *Bereitstellen* klicken, Berechtigungen erlauben (bei „App nicht überprüft“: *Erweitert → Weiter* – das ist dein eigenes Skript).
+4. **Adresse kopieren** – die Web-App-URL (endet auf `/exec`) an Claude schicken oder selbst in `index.html` bei `const ENDPOINT = "";` eintragen.
 
-Danach landet jede Anmeldung als neue Zeile im Blatt „Anmeldungen“. Die Spalten „Gender/Profession/Country/Interests/Source (Nordic)“ enthalten die englischen Begriffe genau so, wie sie im NordicVMS-System auszuwählen sind. Die Spalte „Status“ ist für deinen Vermerk, wenn das Konto angelegt ist.
+Jede Anmeldung erscheint danach als neue Zeile im Blatt „Anmeldungen“ (wird beim ersten Eintrag automatisch angelegt). Die Spalten „(Nordic)“ enthalten die englischen Begriffe, wie sie im NordicVMS-System auszuwählen sind. Die Spalte „Status“ ist für deinen Vermerk, wenn das Konto angelegt ist.
 
-Die E-Mail-Benachrichtigung abschalten: in Zeile 8 des Skripts `BENACHRICHTIGUNG_AN = ''` setzen.
+E-Mail-Benachrichtigung abschalten: im Skript `BENACHRICHTIGUNG_AN = ''` setzen.
 
 Formular-Adresse: https://engelspatrick.github.io/nordic-toolbox/anmeldung/
