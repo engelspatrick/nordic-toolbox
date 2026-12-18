@@ -7,6 +7,7 @@
 
 const BENACHRICHTIGUNG_AN = 'patrick@visvitalis.nl'; // leer lassen ('') = keine E-Mail
 const BLATT = 'Anmeldungen';
+const TABELLEN_ID = '1Dy5Va2jjYYscMA5QAT20aI0_y2Jd-OVln9-fpXNMkjY';
 
 // Spalten: [Überschrift in der Tabelle, Feldname aus dem Formular]
 const SPALTEN = [
@@ -19,9 +20,6 @@ const SPALTEN = [
   ['Praxis / Firma', 'firma'], ['Straße', 'strasse'], ['Adresszusatz', 'zusatz'],
   ['PLZ', 'plz'], ['Ort', 'ort'], ['Land', 'land'], ['Country (Nordic)', 'country_en'],
   ['USt-IdNr.', 'ustid'],
-  ['Interessen', 'interessen'], ['Interests (Nordic)', 'interests_en'],
-  ['Supplemente', 'supplemente'], ['Patienten/Woche', 'patienten'],
-  ['Quelle', 'quelle'], ['Source (Nordic)', 'source_en'],
   ['Sprache', 'sprache'], ['Einwilligung Datenschutz', 'datenschutz']
 ];
 
@@ -33,7 +31,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(TABELLEN_ID);
     const sh = ss.getSheetByName(BLATT) || ss.insertSheet(BLATT);
     if (sh.getLastRow() === 0) {
       sh.appendRow(SPALTEN.map(s => s[0]));

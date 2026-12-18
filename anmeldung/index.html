@@ -112,24 +112,16 @@ footer a{color:var(--blue)}
         <label for="beruf">Berufsbezeichnung <span class="req">*</span></label>
         <select id="beruf" name="beruf" required>
           <option value="">Bitte wählen …</option>
-          <option data-en="General Practitioner">Ärztin / Arzt – Allgemeinmedizin</option>
-          <option data-en="Medical Doctor">Ärztin / Arzt – andere Fachrichtung</option>
-          <option data-en="Functional Medicine Doctor">Ärztin / Arzt – Funktionelle Medizin</option>
-          <option data-en="Integrative Medicine Doctor">Ärztin / Arzt – Integrative Medizin</option>
+          <option data-en="Medical Doctor">Ärztin / Arzt</option>
           <option data-en="Dentist">Zahnärztin / Zahnarzt</option>
           <option data-en="Heilpraktiker">Heilpraktikerin / Heilpraktiker</option>
           <option data-en="Pharmacist">Apothekerin / Apotheker</option>
-          <option data-en="Nutritional Therapist">Ernährungstherapeutin / Ernährungstherapeut</option>
-          <option data-en="Clinical Nutritionist">Ernährungswissenschaftlerin / Ernährungswissenschaftler</option>
-          <option data-en="Dietician">Diätassistentin / Diätassistent</option>
-          <option data-en="Functional Medicine Practitioner">Therapeutin / Therapeut – Funktionelle Medizin</option>
-          <option data-en="Clinical Psychologist">Psychotherapeutin / Psychotherapeut</option>
           <option data-en="Physiotherapist">Physiotherapeutin / Physiotherapeut</option>
+          <option data-en="Nutritional Therapist">Ernährungsberaterin / Ernährungsberater</option>
+          <option data-en="Dietician">Diätassistentin / Diätassistent</option>
+          <option data-en="Clinical Psychologist">Psychotherapeutin / Psychotherapeut</option>
           <option data-en="Osteopath">Osteopathin / Osteopath</option>
-          <option data-en="Nurse Practitioner">Pflegefachkraft</option>
-          <option data-en="Health Coach">Gesundheitscoach</option>
-          <option data-en="Personal Trainer">Personal Trainer / Sporttrainer</option>
-          <option data-en="Student">Studentin / Student</option>
+          <option data-en="Nurse Practitioner">Pflegefachfrau / Pflegefachmann</option>
           <option data-en="Other" value="Sonstiges">Sonstiges (bitte angeben)</option>
         </select>
         <span class="msg"></span>
@@ -162,53 +154,6 @@ footer a{color:var(--blue)}
     </div>
   </fieldset>
 
-  <fieldset>
-    <legend>Interessengebiete <small>optional, Mehrfachauswahl möglich</small></legend>
-    <div class="chk" id="interessen">
-      <label class="opt"><input type="checkbox" name="interessen" value="Darmgesundheit & Mikrobiom" data-en="Gut Health & Microbiome"> Darmgesundheit &amp; Mikrobiom</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Autoimmunerkrankungen" data-en="Autoimmune Disorders"> Autoimmunerkrankungen</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Biologische Langlebigkeit" data-en="Biological Longevity"> Biologische Langlebigkeit (Longevity)</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Anti-Aging, Haut & Ästhetik" data-en="Anti-Ageing, Skin Health & Aesthetics"> Anti-Aging, Hautgesundheit &amp; Ästhetik</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Kognition & Neurologie" data-en="Cognition & Neurology"> Kognition &amp; Neurologie</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Neurodivergenz Erwachsene" data-en="Adult Spectrum Disorders"> Neurodivergenz bei Erwachsenen (z. B. ADHS, Autismus-Spektrum)</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Neurodivergenz Kinder" data-en="Children Spectrum Disorders"> Neurodivergenz bei Kindern</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Säuglingsgesundheit" data-en="Infant Health"> Säuglingsgesundheit</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Fertilität & reproduktive Gesundheit" data-en="Fertility & Reproductive Health"> Fertilität &amp; reproduktive Gesundheit</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Zyklusstörungen" data-en="Menstrual Disorders"> Zyklusstörungen</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Wechseljahre" data-en="Menopause (Pre / Peri / Post)"> Wechseljahre (Prä-, Peri-, Postmenopause)</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Infektionen & Komorbiditäten" data-en="Infections & Comorbidities"> Infektionen &amp; Komorbiditäten</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Toxine & Umweltbelastungen" data-en="Toxins & Environmental Exposures"> Toxine &amp; Umweltbelastungen</label>
-      <label class="opt"><input type="checkbox" name="interessen" value="Sport & Leistungsfähigkeit" data-en="Sports Performance"> Sport &amp; Leistungsfähigkeit</label>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Über Ihre Praxis <small>optional</small></legend>
-    <div class="grid">
-      <div class="f"><span class="lbl">Empfehlen Sie Nahrungsergänzungsmittel?</span>
-        <div class="radios">
-          <label class="opt pill"><input type="radio" name="supplemente" value="Ja" data-en="Yes"> Ja</label>
-          <label class="opt pill"><input type="radio" name="supplemente" value="Nein" data-en="No"> Nein</label>
-        </div></div>
-      <div class="f"><label for="patienten">Patienten pro Woche</label>
-        <select id="patienten" name="patienten"><option value="">–</option><option>5</option><option>10</option><option>15</option><option>20+</option></select></div>
-      <div class="f full"><label for="quelle">Wie sind Sie auf uns aufmerksam geworden?</label>
-        <select id="quelle" name="quelle">
-          <option value="">–</option>
-          <option data-en="EGFM (Germany)">EGFM</option>
-          <option data-en="DOCTARIS Webinar">Doctaris-Webinar</option>
-          <option data-en="Healversity">Healversity</option>
-          <option data-en="Webinar - Nordic">Webinar von Nordic</option>
-          <option data-en="Email from Nordic">E-Mail von Nordic</option>
-          <option data-en="Website - Nordic Labs">Website von Nordic Laboratories</option>
-          <option data-en="IFM / AFMCP">IFM / AFMCP</option>
-          <option data-en="Word Of Mouth">Empfehlung von Kollegen</option>
-          <option data-en="Social Media">Social Media</option>
-          <option data-en="Search Engine (google etc.)">Suchmaschine (z. B. Google)</option>
-          <option data-en="Other" value="Sonstiges">Sonstiges</option>
-        </select></div>
-    </div>
-  </fieldset>
 
   <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 
@@ -291,8 +236,7 @@ form.addEventListener('submit', async e => {
   if(form.website.value) return; // Spam-Schutz (Honeypot)
   if(!ENDPOINT){ show('bad','Formular noch nicht verbunden','Die Übermittlung ist noch nicht eingerichtet. Bitte versuchen Sie es später erneut.'); return; }
 
-  const checked = [...form.querySelectorAll('input[name="interessen"]:checked')];
-  const a = radio('anrede'), s = radio('supplemente');
+  const a = radio('anrede');
   const data = {
     anrede: a ? a.value : '', gender_en: a ? a.dataset.en : '',
     titel: form.titel.value.trim(),
@@ -303,10 +247,6 @@ form.addEventListener('submit', async e => {
     firma: form.firma.value.trim(), strasse: form.strasse.value.trim(), zusatz: form.zusatz.value.trim(),
     plz: form.plz.value.trim(), ort: form.ort.value.trim(),
     land: form.land.value, country_en: en(form.land), ustid: form.ustid.value.trim(),
-    interessen: checked.map(c => c.value).join(', '),
-    interests_en: checked.map(c => c.dataset.en).join(', '),
-    supplemente: s ? s.value : '', patienten: form.patienten.value,
-    quelle: form.quelle.value, source_en: en(form.quelle),
     sprache: 'German', datenschutz: 'ja', website: ''
   };
 
