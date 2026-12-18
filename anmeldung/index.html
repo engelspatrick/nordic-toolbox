@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registrierung für Therapeuten · NordicVMS</title>
+<meta name="description" content="Registrierung als Therapeut bzw. Therapeutin bei NordicVMS – deutschsprachiges Anmeldeformular.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#007ea2">
+<link rel="icon" href="../assets/nordic-logo.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+/* Nordic Laboratories house style: Montserrat headings, Open Sans body; Nordic blue, orange, black, white. */
+:root{
+  --blue:#007ea2; --blue-dk:#00627e; --blue-t:#e5f2f6; --orange:#f89c53; --orange-t:#fef0e4; --orange-dk:#a55410;
+  --bg:#f4f7f8; --surface:#ffffff; --fg:#0d0d0d; --muted:#5a6266; --line:#d9e2e6; --chip:#eef1f2; --err:#b3261e;
+  --f-head:"Montserrat","Helvetica Neue",Arial,sans-serif; --f-body:"Open Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --blue:#3fb0d0; --blue-dk:#7cc9df; --blue-t:#10303a; --orange:#f8a868; --orange-t:#3a2614; --orange-dk:#f8c08f;
+  --bg:#0f1416; --surface:#182024; --fg:#f2f4f5; --muted:#a3adb2; --line:#2b373c; --chip:#222b2f; --err:#ff8a80; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+.in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logobar{background:var(--surface);border-bottom:1px solid var(--line)}
+.logobar .in{display:flex;align-items:center;gap:12px;padding-block:10px}
+.logobar img{width:52px;height:52px}
+.logobar span{font-family:var(--f-head);font-weight:600;font-size:15px;letter-spacing:.02em}
+.band{background:#007ea2;color:#fff}
+.band .in{padding-block:28px 30px;display:grid;gap:8px}
+.eyebrow{font-family:var(--f-head);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fbd2b0}
+.band h1{font-family:var(--f-head);font-weight:700;font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0;text-wrap:balance}
+.band p{margin:0;max-width:64ch;color:#e3f1f6}
+main.in{padding-block:24px 40px;display:grid;gap:20px}
+form{display:grid;gap:20px}
+fieldset{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0;display:grid;gap:16px;min-width:0}
+legend{font-family:var(--f-head);font-size:17px;font-weight:600;padding:0 6px;margin-left:-6px}
+legend small{font-family:var(--f-body);font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.grid .full{grid-column:1/-1}
+@media (max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:6px;min-width:0}
+label,.lbl{font-family:var(--f-head);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.req{color:var(--orange-dk)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{
+  font:inherit;font-size:15px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.f.invalid input,.f.invalid select{border-color:var(--err)}
+.msg{font-size:13px;color:var(--err);min-height:0}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+@media (max-width:620px){.chk{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;cursor:pointer;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-weight:400;color:var(--fg)}
+.opt input{margin-top:4px;accent-color:var(--blue);width:17px;height:17px;flex-shrink:0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--chip)}
+.pill:has(input:checked){border-color:var(--blue);background:var(--blue-t)}
+.pill input{margin-top:2px}
+.consent{background:var(--blue-t);border-left:6px solid var(--blue);border-radius:8px;padding:14px 16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button[type=submit]{font-family:var(--f-head);font-weight:700;font-size:16px;letter-spacing:.02em;border:0;border-radius:999px;padding:14px 28px;background:var(--orange);color:#1a0d02;cursor:pointer;justify-self:start}
+button[type=submit]:hover{filter:brightness(.96)}
+button[type=submit]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:wait}
+.status{border-radius:10px;padding:18px 20px;display:none}
+.status.show{display:block}
+.status.ok{background:var(--blue-t);border-left:6px solid var(--blue)}
+.status.bad{background:var(--orange-t);border-left:6px solid var(--orange)}
+.status h2{font-family:var(--f-head);font-size:19px;margin:0 0 6px}
+.status p{margin:0}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="logobar"><div class="in"><img src="../assets/nordic-logo.png" alt="Nordic Laboratories"><span>NordicVMS</span></div></div>
+<div class="band"><div class="in">
+  <div class="eyebrow">Nur für Fachkreise</div>
+  <h1>Registrierung für Therapeuten</h1>
+  <p>Registrieren Sie sich für ein Therapeutenkonto bei NordicVMS. Wir prüfen Ihre Angaben und richten Ihr Konto anschließend persönlich ein.</p>
+</div></div>
+
+<main class="in">
+<form id="reg" novalidate>
+  <p class="hint">Felder mit <span class="req">*</span> sind Pflichtfelder.</p>
+
+  <fieldset>
+    <legend>Persönliche Angaben</legend>
+    <div class="grid">
+      <div class="f full">
+        <span class="lbl">Anrede <span class="req">*</span></span>
+        <div class="radios" role="radiogroup" aria-label="Anrede">
+          <label class="opt pill"><input type="radio" name="anrede" value="Frau" data-en="Female" required> Frau</label>
+          <label class="opt pill"><input type="radio" name="anrede" value="Herr" data-en="Male"> Herr</label>
+        </div>
+        <span class="msg"></span>
+      </div>
+      <div class="f"><label for="vorname">Vorname <span class="req">*</span></label><input id="vorname" name="vorname" type="text" autocomplete="given-name" required><span class="msg"></span></div>
+      <div class="f"><label for="nachname">Nachname <span class="req">*</span></label><input id="nachname" name="nachname" type="text" autocomplete="family-name" required><span class="msg"></span></div>
+      <div class="f"><label for="titel">Titel</label><input id="titel" name="titel" type="text" placeholder="z. B. Dr. med." autocomplete="honorific-prefix"></div>
+      <div class="f"><label for="geburtsdatum">Geburtsdatum <span class="req">*</span></label><input id="geburtsdatum" name="geburtsdatum" type="date" autocomplete="bday" required><span class="msg"></span></div>
+      <div class="f"><label for="email">E-Mail-Adresse <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required><span class="msg"></span></div>
+      <div class="f"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Beruf</legend>
+    <div class="grid">
+      <div class="f full">
+        <label for="beruf">Berufsbezeichnung <span class="req">*</span></label>
+        <select id="beruf" name="beruf" required>
+          <option value="">Bitte wählen …</option>
+          <option data-en="General Practitioner">Ärztin / Arzt – Allgemeinmedizin</option>
+          <option data-en="Medical Doctor">Ärztin / Arzt – andere Fachrichtung</option>
+          <option data-en="Functional Medicine Doctor">Ärztin / Arzt – Funktionelle Medizin</option>
+          <option data-en="Integrative Medicine Doctor">Ärztin / Arzt – Integrative Medizin</option>
+          <option data-en="Dentist">Zahnärztin / Zahnarzt</option>
+          <option data-en="Heilpraktiker">Heilpraktikerin / Heilpraktiker</option>
+          <option data-en="Pharmacist">Apothekerin / Apotheker</option>
+          <option data-en="Nutritional Therapist">Ernährungstherapeutin / Ernährungstherapeut</option>
+          <option data-en="Clinical Nutritionist">Ernährungswissenschaftlerin / Ernährungswissenschaftler</option>
+          <option data-en="Dietician">Diätassistentin / Diätassistent</option>
+          <option data-en="Functional Medicine Practitioner">Therapeutin / Therapeut – Funktionelle Medizin</option>
+          <option data-en="Clinical Psychologist">Psychotherapeutin / Psychotherapeut</option>
+          <option data-en="Physiotherapist">Physiotherapeutin / Physiotherapeut</option>
+          <option data-en="Osteopath">Osteopathin / Osteopath</option>
+          <option data-en="Nurse Practitioner">Pflegefachkraft</option>
+          <option data-en="Health Coach">Gesundheitscoach</option>
+          <option data-en="Personal Trainer">Personal Trainer / Sporttrainer</option>
+          <option data-en="Student">Studentin / Student</option>
+          <option data-en="Other" value="Sonstiges">Sonstiges (bitte angeben)</option>
+        </select>
+        <span class="msg"></span>
+      </div>
+      <div class="f full" id="berufSonstWrap" hidden><label for="beruf_sonstiges">Ihre Berufsbezeichnung <span class="req">*</span></label><input id="beruf_sonstiges" name="beruf_sonstiges" type="text"><span class="msg"></span></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Rechnungsadresse</legend>
+    <div class="grid">
+      <div class="f full"><label for="firma">Praxis / Firma</label><input id="firma" name="firma" type="text" autocomplete="organization"></div>
+      <div class="f full"><label for="strasse">Straße und Hausnummer <span class="req">*</span></label><input id="strasse" name="strasse" type="text" autocomplete="address-line1" required><span class="msg"></span></div>
+      <div class="f full"><label for="zusatz">Adresszusatz</label><input id="zusatz" name="zusatz" type="text" autocomplete="address-line2"></div>
+      <div class="f"><label for="plz">PLZ <span class="req">*</span></label><input id="plz" name="plz" type="text" inputmode="numeric" autocomplete="postal-code" required><span class="msg"></span></div>
+      <div class="f"><label for="ort">Ort <span class="req">*</span></label><input id="ort" name="ort" type="text" autocomplete="address-level2" required><span class="msg"></span></div>
+      <div class="f"><label for="land">Land <span class="req">*</span></label>
+        <select id="land" name="land" autocomplete="country-name" required>
+          <option data-en="Germany" selected>Deutschland</option>
+          <option data-en="Austria">Österreich</option>
+          <option data-en="Switzerland">Schweiz</option>
+          <option data-en="Liechtenstein">Liechtenstein</option>
+          <option data-en="Luxembourg">Luxemburg</option>
+          <option data-en="Belgium">Belgien</option>
+          <option data-en="Netherlands">Niederlande</option>
+          <option data-en="Italy">Italien</option>
+          <option data-en="Other" value="Anderes Land">Anderes Land</option>
+        </select><span class="msg"></span></div>
+      <div class="f"><label for="ustid">USt-IdNr.</label><input id="ustid" name="ustid" type="text" placeholder="falls vorhanden"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Interessengebiete <small>optional, Mehrfachauswahl möglich</small></legend>
+    <div class="chk" id="interessen">
+      <label class="opt"><input type="checkbox" name="interessen" value="Darmgesundheit & Mikrobiom" data-en="Gut Health & Microbiome"> Darmgesundheit &amp; Mikrobiom</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Autoimmunerkrankungen" data-en="Autoimmune Disorders"> Autoimmunerkrankungen</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Biologische Langlebigkeit" data-en="Biological Longevity"> Biologische Langlebigkeit (Longevity)</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Anti-Aging, Haut & Ästhetik" data-en="Anti-Ageing, Skin Health & Aesthetics"> Anti-Aging, Hautgesundheit &amp; Ästhetik</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Kognition & Neurologie" data-en="Cognition & Neurology"> Kognition &amp; Neurologie</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Neurodivergenz Erwachsene" data-en="Adult Spectrum Disorders"> Neurodivergenz bei Erwachsenen (z. B. ADHS, Autismus-Spektrum)</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Neurodivergenz Kinder" data-en="Children Spectrum Disorders"> Neurodivergenz bei Kindern</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Säuglingsgesundheit" data-en="Infant Health"> Säuglingsgesundheit</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Fertilität & reproduktive Gesundheit" data-en="Fertility & Reproductive Health"> Fertilität &amp; reproduktive Gesundheit</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Zyklusstörungen" data-en="Menstrual Disorders"> Zyklusstörungen</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Wechseljahre" data-en="Menopause (Pre / Peri / Post)"> Wechseljahre (Prä-, Peri-, Postmenopause)</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Infektionen & Komorbiditäten" data-en="Infections & Comorbidities"> Infektionen &amp; Komorbiditäten</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Toxine & Umweltbelastungen" data-en="Toxins & Environmental Exposures"> Toxine &amp; Umweltbelastungen</label>
+      <label class="opt"><input type="checkbox" name="interessen" value="Sport & Leistungsfähigkeit" data-en="Sports Performance"> Sport &amp; Leistungsfähigkeit</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Über Ihre Praxis <small>optional</small></legend>
+    <div class="grid">
+      <div class="f"><span class="lbl">Empfehlen Sie Nahrungsergänzungsmittel?</span>
+        <div class="radios">
+          <label class="opt pill"><input type="radio" name="supplemente" value="Ja" data-en="Yes"> Ja</label>
+          <label class="opt pill"><input type="radio" name="supplemente" value="Nein" data-en="No"> Nein</label>
+        </div></div>
+      <div class="f"><label for="patienten">Patienten pro Woche</label>
+        <select id="patienten" name="patienten"><option value="">–</option><option>5</option><option>10</option><option>15</option><option>20+</option></select></div>
+      <div class="f full"><label for="quelle">Wie sind Sie auf uns aufmerksam geworden?</label>
+        <select id="quelle" name="quelle">
+          <option value="">–</option>
+          <option data-en="EGFM (Germany)">EGFM</option>
+          <option data-en="DOCTARIS Webinar">Doctaris-Webinar</option>
+          <option data-en="Healversity">Healversity</option>
+          <option data-en="Webinar - Nordic">Webinar von Nordic</option>
+          <option data-en="Email from Nordic">E-Mail von Nordic</option>
+          <option data-en="Website - Nordic Labs">Website von Nordic Laboratories</option>
+          <option data-en="IFM / AFMCP">IFM / AFMCP</option>
+          <option data-en="Word Of Mouth">Empfehlung von Kollegen</option>
+          <option data-en="Social Media">Social Media</option>
+          <option data-en="Search Engine (google etc.)">Suchmaschine (z. B. Google)</option>
+          <option data-en="Other" value="Sonstiges">Sonstiges</option>
+        </select></div>
+    </div>
+  </fieldset>
+
+  <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+  <div class="f consent">
+    <label class="opt"><input type="checkbox" id="datenschutz" name="datenschutz" value="ja" required>
+      <span>Ich bin damit einverstanden, dass meine Angaben ausschließlich zur Einrichtung und Verwaltung meines Therapeutenkontos bei NordicVMS gespeichert und verarbeitet werden. Die Einwilligung kann ich jederzeit per E-Mail widerrufen. <span class="req">*</span></span></label>
+    <span class="msg"></span>
+  </div>
+
+  <button type="submit" id="send">Als Therapeut registrieren</button>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</form>
+
+<footer>Dieses Formular richtet sich ausschließlich an Angehörige der Gesundheitsfachberufe. Patientinnen und Patienten wenden sich bitte an ihre behandelnde Therapeutin bzw. ihren behandelnden Therapeuten. · <a href="https://nordicvms.com" rel="noopener">nordicvms.com</a></footer>
+</main>
+
+<script>
+/* Adresse der Google-Apps-Script-Web-App (siehe SETUP.md). Solange leer, wird nichts gesendet. */
+const ENDPOINT = "";
+
+const form = document.getElementById('reg');
+const status = document.getElementById('status');
+const beruf = document.getElementById('beruf');
+const sonstWrap = document.getElementById('berufSonstWrap');
+const sonst = document.getElementById('beruf_sonstiges');
+
+beruf.addEventListener('change', () => {
+  const on = beruf.value === 'Sonstiges';
+  sonstWrap.hidden = !on; sonst.required = on;
+});
+
+const dob = document.getElementById('geburtsdatum');
+const today = new Date();
+const iso = d => d.toISOString().slice(0,10);
+dob.max = iso(new Date(today.getFullYear()-18, today.getMonth(), today.getDate()));
+dob.min = iso(new Date(today.getFullYear()-100, today.getMonth(), today.getDate()));
+
+function setMsg(el, text){
+  const f = el.closest('.f'); if(!f) return;
+  f.classList.toggle('invalid', !!text);
+  const m = f.querySelector('.msg'); if(m) m.textContent = text || '';
+}
+function msgFor(el){
+  if(el.validity.valueMissing) return el.type === 'checkbox' ? 'Bitte bestätigen Sie die Einwilligung.' : el.type === 'radio' ? 'Bitte wählen Sie eine Option.' : 'Dieses Feld ist erforderlich.';
+  if(el.validity.typeMismatch && el.type === 'email') return 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+  if(el.validity.rangeOverflow || el.validity.rangeUnderflow) return 'Bitte prüfen Sie das Geburtsdatum.';
+  return el.validationMessage;
+}
+function validate(){
+  let first = null;
+  form.querySelectorAll('[required]').forEach(el => {
+    if(el.type === 'radio' && el !== form.querySelector(`input[name="${el.name}"]`)) return;
+    const ok = el.checkValidity();
+    setMsg(el, ok ? '' : msgFor(el));
+    if(!ok && !first) first = el;
+  });
+  if(first){ first.focus(); return false; }
+  return true;
+}
+form.addEventListener('input', e => { if(e.target.closest('.f.invalid') && e.target.checkValidity()) setMsg(e.target, ''); });
+form.addEventListener('change', e => { if(e.target.closest('.f.invalid') && e.target.checkValidity()) setMsg(e.target, ''); });
+
+const en = sel => sel && sel.selectedOptions[0] ? (sel.selectedOptions[0].dataset.en || '') : '';
+const radio = name => form.querySelector(`input[name="${name}"]:checked`);
+const deDate = v => v ? v.split('-').reverse().join('.') : '';
+
+function show(kind, title, text){
+  status.className = 'status show ' + kind;
+  status.innerHTML = '';
+  const h = document.createElement('h2'); h.textContent = title;
+  const p = document.createElement('p'); p.textContent = text;
+  status.append(h, p);
+  status.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if(!validate()) return;
+  if(form.website.value) return; // Spam-Schutz (Honeypot)
+  if(!ENDPOINT){ show('bad','Formular noch nicht verbunden','Die Übermittlung ist noch nicht eingerichtet. Bitte versuchen Sie es später erneut.'); return; }
+
+  const checked = [...form.querySelectorAll('input[name="interessen"]:checked')];
+  const a = radio('anrede'), s = radio('supplemente');
+  const data = {
+    anrede: a ? a.value : '', gender_en: a ? a.dataset.en : '',
+    titel: form.titel.value.trim(),
+    vorname: form.vorname.value.trim(), nachname: form.nachname.value.trim(),
+    geburtsdatum: deDate(dob.value), email: form.email.value.trim(), telefon: form.telefon.value.trim(),
+    beruf: beruf.value === 'Sonstiges' ? 'Sonstiges: ' + sonst.value.trim() : beruf.value,
+    profession_en: en(beruf),
+    firma: form.firma.value.trim(), strasse: form.strasse.value.trim(), zusatz: form.zusatz.value.trim(),
+    plz: form.plz.value.trim(), ort: form.ort.value.trim(),
+    land: form.land.value, country_en: en(form.land), ustid: form.ustid.value.trim(),
+    interessen: checked.map(c => c.value).join(', '),
+    interests_en: checked.map(c => c.dataset.en).join(', '),
+    supplemente: s ? s.value : '', patienten: form.patienten.value,
+    quelle: form.quelle.value, source_en: en(form.quelle),
+    sprache: 'German', datenschutz: 'ja', website: ''
+  };
+
+  const btn = document.getElementById('send');
+  btn.disabled = true; btn.textContent = 'Wird gesendet …';
+  try{
+    await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body:new URLSearchParams(data)});
+    form.querySelectorAll('fieldset, .consent, button[type=submit], .hint').forEach(el => el.hidden = true);
+    show('ok','Vielen Dank für Ihre Registrierung!','Wir haben Ihre Angaben erhalten und richten Ihr Therapeutenkonto in Kürze ein. Sobald es freigeschaltet ist, erhalten Sie eine E-Mail mit allen Informationen zum ersten Login.');
+  }catch(err){
+    btn.disabled = false; btn.textContent = 'Als Therapeut registrieren';
+    show('bad','Übermittlung fehlgeschlagen','Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.');
+  }
+});
+</script>
+</body>
+</html>

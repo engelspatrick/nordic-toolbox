@@ -5,5 +5,6 @@ Educational calculators and interpretation aids for healthcare professionals, in
 | Tool | Folder |
 |---|---|
 | MMA × Homocysteine Interpreter | `hcy-mma/` |
+| Therapeuten-Registrierung (deutsch, NordicVMS) | `anmeldung/` – Einrichtung siehe `anmeldung/SETUP.md` |
 
 Private initiative by Patrick Engels.
